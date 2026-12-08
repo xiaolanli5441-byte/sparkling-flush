@@ -15,6 +15,9 @@ Import this GitHub repository into Vercel. Vercel serves the `public` page and a
 
 No other Vercel setting is required for this setup. The online server reads those values only from Vercel environment variables and gets the AI key through `getKey()`. The browser still saves reports and suggestions locally.
 
+Production URL: https://i-m-a-student-working-on.vercel.app
+Vercel gets KEYGEN_URL and KEYGEN_TOKEN from its environment variables.
+
 ## What’s done
 
 - Built Version 1 with restroom reports, emergency information, improvement suggestions, and a server-only AI question form.
