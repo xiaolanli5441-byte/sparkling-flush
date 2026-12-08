@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sparkling Flush</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">SAFETY • KINDNESS • CLEANER SCHOOLS</p>
+      <h1>Sparkling Flush</h1>
+      <p class="hero-copy">A simple way to report restroom problems, ask safe questions, and help keep school restrooms open.</p>
+      <div class="privacy-pill">No names. No cameras. Saves on this computer only for now.</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card primary-card" aria-labelledby="report-heading">
+      <div class="section-label">01 • Main job</div>
+      <h2 id="report-heading">Report a restroom problem</h2>
+      <p>Choose the restroom and describe the problem. Do not add your name or anyone else’s name.</p>
+      <form id="report-form">
+        <label for="restroom">Where is it?</label>
+        <select id="restroom" required>
+          <option value="Main hallway">Main hallway</option>
+          <option value="Gym">Gym</option>
+          <option value="Library">Library</option>
+          <option value="Other school restroom">Other school restroom</option>
+        </select>
+        <label for="issue">What needs attention?</label>
+        <select id="issue" required>
+          <option value="Trash on the floor">Trash on the floor</option>
+          <option value="Wet floor">Wet floor</option>
+          <option value="Overflowing toilet">Overflowing toilet</option>
+          <option value="Bad smell">Bad smell</option>
+          <option value="Something is broken">Something is broken</option>
+        </select>
+        <button type="submit">Send cleaning report</button>
+      </form>
+      <p id="report-message" class="message" role="status"></p>
+      <p id="reports-count" class="small-note"></p>
+    </section>
+
+    <aside class="card emergency-card" aria-labelledby="emergency-heading">
+      <div class="section-label">02 • Need help now?</div>
+      <h2 id="emergency-heading">Emergency information</h2>
+      <p>If someone is hurt or there is immediate danger, tell a trusted adult right away.</p>
+      <a class="emergency-button" href="tel:911">Call 911 for an emergency</a>
+      <p class="small-note">For a school problem that is not an emergency, contact the school office or a teacher.</p>
+    </aside>
+
+    <section class="card" aria-labelledby="suggestion-heading">
+      <div class="section-label">03 • Make it better</div>
+      <h2 id="suggestion-heading">Suggest an improvement</h2>
+      <p>Share one kind, practical idea for cleaner restrooms. Do not include personal information.</p>
+      <form id="suggestion-form">
+        <label for="suggestion">Your suggestion</label>
+        <textarea id="suggestion" maxlength="500" placeholder="Example: Add a trash can near the sinks." required></textarea>
+        <button type="submit" class="secondary-button">Save suggestion</button>
+      </form>
+      <p id="suggestion-message" class="message" role="status"></p>
+    </section>
+
+    <section class="card ai-card" aria-labelledby="ai-heading">
+      <div class="section-label">04 • Ask safely</div>
+      <h2 id="ai-heading">Ask the Sparkling Flush AI</h2>
+      <p>Ask a real question about reporting a restroom problem. The AI does not ask for personal information.</p>
+      <form id="ai-form">
+        <label for="ai-question">Your question</label>
+        <textarea id="ai-question" maxlength="500" placeholder="How should I report a wet floor?" required></textarea>
+        <button id="ask-button" type="submit">Ask the AI</button>
+      </form>
+      <div id="ai-answer" class="answer" role="status" aria-live="polite">Your answer will appear here.</div>
+    </section>
+  </main>
+
+  <footer>Built for students • Privacy-first by design</footer>
+  <script src="/storage.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
