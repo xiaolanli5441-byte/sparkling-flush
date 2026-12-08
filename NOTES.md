@@ -6,6 +6,15 @@ OpenAI model: gpt-5.6-luna
 
 Run `node server.js`, then open http://localhost:3000.
 
+## How to put it online with Vercel
+
+Import this GitHub repository into Vercel. Vercel serves the `public` page and automatically runs `api/ask.js` as the server function. Add these two Vercel environment variables for the Production environment:
+
+- `KEYGEN_URL`
+- `KEYGEN_TOKEN`
+
+No other Vercel setting is required for this setup. The online server reads those values only from Vercel environment variables and gets the AI key through `getKey()`. The browser still saves reports and suggestions locally.
+
 ## What’s done
 
 - Built Version 1 with restroom reports, emergency information, improvement suggestions, and a server-only AI question form.

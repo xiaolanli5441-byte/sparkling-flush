@@ -40,6 +40,22 @@ function expiryTime(value) {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
+function readConfiguration() {
+  const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
+  if (isVercel || process.env.NODE_ENV === 'production') {
+    return {
+      keygenUrl: process.env.KEYGEN_URL,
+      keygenToken: process.env.KEYGEN_TOKEN,
+    };
+  }
+
+  const localEnv = readLocalEnv();
+  return {
+    keygenUrl: process.env.KEYGEN_URL || localEnv.KEYGEN_URL,
+    keygenToken: process.env.KEYGEN_TOKEN || localEnv.KEYGEN_TOKEN,
+  };
+}
+
 /**
  * Get a MindDo API key for the server.
  *
@@ -48,14 +64,15 @@ function expiryTime(value) {
  * The page/app should receive only the AI response, never this key.
  */
 async function getKey({ forceRefresh = false } = {}) {
-  const localEnv = readLocalEnv();
-  const keygenUrl = process.env.KEYGEN_URL || localEnv.KEYGEN_URL;
-  const keygenToken = process.env.KEYGEN_TOKEN || localEnv.KEYGEN_TOKEN;
+  const { keygenUrl, keygenToken } = readConfiguration();
+  const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
 
   if (!keygenUrl || keygenUrl === 'paste-here' || !keygenToken || keygenToken === 'paste-here') {
     throw new MindDoKeyError(
       'The AI connection is not configured yet.',
-      'Fill in KEYGEN_URL and KEYGEN_TOKEN in the server .env file.',
+      isVercel
+        ? 'Add KEYGEN_URL and KEYGEN_TOKEN as Vercel environment variables.'
+        : 'Fill in KEYGEN_URL and KEYGEN_TOKEN in the server .env file.',
     );
   }
 
