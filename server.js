@@ -61,7 +61,7 @@ const server = http.createServer(async (request, response) => {
       if (error instanceof MindDoKeyError) {
         sendJson(response, 502, { error: error.message });
       } else {
-        sendJson(response, 502, { error: 'The AI could not answer right now. Please check the internet.' });
+        sendJson(response, 502, { error: 'The AI could not answer right now. Please check your internet connection.' });
       }
     }
     return;

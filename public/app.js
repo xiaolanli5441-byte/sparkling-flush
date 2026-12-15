@@ -31,7 +31,7 @@ reportForm.addEventListener('submit', (event) => {
   window.sparklingStorage.saveReport(report);
   reportForm.reset();
   refreshReportCount();
-  showMessage(reportMessage, 'Report saved. A staff member should check the restroom.');
+  showMessage(reportMessage, 'Your report was saved. A staff member should check the restroom.');
 });
 
 suggestionForm.addEventListener('submit', (event) => {
@@ -40,7 +40,7 @@ suggestionForm.addEventListener('submit', (event) => {
   if (!suggestion) return showMessage(suggestionMessage, 'Please type a suggestion first.', 'error');
   window.sparklingStorage.saveSuggestion({ id: crypto.randomUUID(), text: suggestion, createdAt: new Date().toISOString() });
   suggestionForm.reset();
-  showMessage(suggestionMessage, 'Suggestion saved on this computer.');
+  showMessage(suggestionMessage, 'Your suggestion was saved on this computer.');
 });
 
 aiForm.addEventListener('submit', async (event) => {
@@ -61,7 +61,7 @@ aiForm.addEventListener('submit', async (event) => {
     const data = await response.json();
     aiAnswer.textContent = response.ok ? data.answer : data.error;
   } catch {
-    aiAnswer.textContent = 'The AI could not answer right now. Please check the internet.';
+    aiAnswer.textContent = 'The AI could not answer right now. Please check your internet connection.';
   } finally {
     askButton.disabled = false;
   }

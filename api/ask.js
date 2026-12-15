@@ -17,6 +17,6 @@ module.exports = async function handler(request, response) {
       response.status(502).json({ error: error.message });
       return;
     }
-    response.status(502).json({ error: 'The AI could not answer right now. Please check the internet.' });
+    response.status(502).json({ error: 'The AI could not answer right now. Please check your internet connection.' });
   }
 };
